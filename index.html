@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Kencan yuk?</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&family=Poppins:wght@300&display=swap');
+
+        body {
+            margin: 0; height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, #f8d7da, #e0c3fc);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 40px; border-radius: 25px;
+            text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 80%; max-width: 400px;
+        }
+
+        h1 { color: #a35d70; font-family: 'Playfair Display', serif; font-style: italic; }
+        .hidden { display: none; }
+
+        button {
+            padding: 12px 30px; border: none; border-radius: 10px;
+            cursor: pointer; font-weight: 600; transition: 0.3s;
+            margin: 10px;
+        }
+        .btn-yes { background: #d6495d; color: white; }
+        .btn-no { background: #adb5bd; color: white; position: absolute; }
+
+        input, select { padding: 10px; width: 80%; margin: 10px 0; border-radius: 8px; border: 1px solid #d6495d; }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="step1">
+        <h1>Maukah kamu pergi kencan denganku? 💖</h1>
+        <button class="btn-yes" onclick="lanjut('step2')">Ya</button>
+        <button class="btn-no" id="noBtn" onmouseover="gerak()">Tidak</button>
+    </div>
+
+    <div class="card hidden" id="step2">
+        <h1>no way. NO WAY. 😳</h1>
+        <p>Aku sudah siapkan pidato kalau kamu bilang tidak.</p>
+        <button class="btn-yes" onclick="lanjut('step3')">okay okay! →</button>
+    </div>
+
+    <div class="card hidden" id="step3">
+        <h1>Kapan kita pergi?</h1>
+        <input type="date" id="tanggal">
+        <select id="Tujuan">
+            <option value="Makan">Makan</option>
+            <option value="Nongkrong">Nongkrong</option>
+            <option value="Nonton">Nonton</option>
+        </select>
+        <button class="btn-yes" onclick="selesai()">Selesai!</button>
+    </div>
+
+    <script>
+        function gerak() {
+            const btn = document.getElementById('noBtn');
+            btn.style.left = Math.random() * (window.innerWidth - 80) + 'px';
+            btn.style.top = Math.random() * (window.innerHeight - 50) + 'px';
+        }
+
+        function lanjut(id) {
+            document.querySelectorAll('.card').forEach(div => div.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function selesai() {
+            const tgl = document.getElementById('tanggal').value;
+            const tujuan = document.getElementById('Tujuan').value;
+            if(!tgl) return alert("Pilih tanggal dulu ya!");
+            
+            const pesan = `Halo! Aku mau kencan ${tujuan} tanggal ${tgl}.`;
+            window.location.href = `https://wa.me/6282287273308?text=${encodeURIComponent(pesan)}`;
+        }
+    </script>
+</body>
+</html>
